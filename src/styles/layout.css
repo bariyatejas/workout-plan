@@ -1,0 +1,225 @@
+/* ==========================================================================
+   layout.css — Structural layout: nav, hero, sections, footer
+   ========================================================================== */
+
+/* --- Nav --- */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+  padding: 0 var(--space-12);
+  background: rgba(5, 5, 10, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-border);
+  transition: background var(--transition-base);
+}
+
+.nav--scrolled {
+  background: rgba(5, 5, 10, 0.97);
+}
+
+.nav__logo {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 4px;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav__version {
+  color: var(--color-dim);
+}
+
+.nav__links {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.nav__links a {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 2px;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  transition: color var(--transition-fast);
+}
+
+.nav__links a:hover,
+.nav__links a[aria-current="section"] {
+  color: var(--color-text);
+}
+
+.nav__menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 24px;
+  height: 24px;
+}
+
+.nav__menu-toggle span {
+  display: block;
+  height: 1px;
+  background: var(--color-text);
+  transition: transform var(--transition-base), opacity var(--transition-fast);
+}
+
+/* --- Hero --- */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: var(--nav-height);
+  position: relative;
+}
+
+.hero__glow {
+  position: absolute;
+  top: 20%;
+  left: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  animation: pulseGlow 8s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+.hero__left {
+  padding: var(--space-20) var(--space-12) var(--space-20) var(--space-20);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--color-border);
+}
+
+.hero__right {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+}
+
+/* --- Sections --- */
+.section {
+  padding: var(--space-28) var(--space-20);
+  border-top: 1px solid var(--color-border);
+  position: relative;
+}
+
+.section__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  margin-bottom: var(--space-16);
+}
+
+.section__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-dim);
+  letter-spacing: 3px;
+  padding-top: var(--space-2);
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+.section__title-block h2 {
+  margin-bottom: var(--space-2);
+}
+
+.section__title-block p {
+  font-size: var(--text-sm);
+  max-width: 560px;
+}
+
+/* --- Footer --- */
+.footer {
+  padding: var(--space-20);
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-20);
+  align-items: end;
+}
+
+.footer__brand {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 5px;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}
+
+.footer__brand span {
+  color: var(--color-dim);
+}
+
+.footer__quote {
+  font-size: var(--text-sm);
+  font-style: italic;
+  max-width: 380px;
+}
+
+.footer__right {
+  text-align: right;
+}
+
+.footer__version {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 3px;
+  color: var(--color-dim);
+  margin-bottom: var(--space-2);
+}
+
+.footer__mandate {
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  color: var(--color-text);
+  opacity: 0.12;
+}
+
+/* --- Table wrapper (horizontal scroll on small screens) --- */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* --- Divider --- */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-12) 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.divider span {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 3px;
+  color: var(--color-dim);
+  text-transform: uppercase;
+  white-space: nowrap;
+}

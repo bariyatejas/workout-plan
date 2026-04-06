@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cali-Systems — A structured four-phase calisthenics roadmap from foundation to elite skills." />
+  <title>CALI-SYSTEMS | Elite Calisthenics Roadmap</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/sections.css" />
+  <link rel="stylesheet" href="styles/responsive.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav__logo">Cali-Systems <span class="nav__version">// V.05</span></div>
+    <ul class="nav__links">
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#nutrition">Nutrition</a></li>
+      <li><a href="#recovery">Recovery</a></li>
+    </ul>
+    <button class="nav__menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+
+    <div class="hero__left">
+      <p class="hero__tag">Structured Calisthenics System</p>
+      <h1 class="hero__headline">Master Your<br><em>Bodyweight.</em><br>Own the Bar.</h1>
+      <p class="hero__desc">
+        A structured four-phase roadmap from beginner foundations to elite skills —
+        muscle-ups, handstands, planche, and beyond. Every drill, every rep, every week mapped.
+      </p>
+      <div class="stats-strip">
+        <div class="stats-strip__cell">
+          <span class="stats-strip__num">4</span>
+          <span class="stats-strip__label">Phases</span>
+        </div>
+        <div class="stats-strip__cell">
+          <span class="stats-strip__num">52+</span>
+          <span class="stats-strip__label">Exercises</span>
+        </div>
+        <div class="stats-strip__cell">
+          <span class="stats-strip__num">12mo</span>
+          <span class="stats-strip__label">Timeline</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__right" aria-hidden="true">
+      <div class="hero__phase-preview" data-num="01">
+        <span class="phase-pill phase-pill--foundation">Phase 01</span>
+        <h3>Foundation Building</h3>
+        <p>Establish joint integrity, core bracing, scapular control</p>
+      </div>
+      <div class="hero__phase-preview" data-num="02">
+        <span class="phase-pill phase-pill--intermediate">Phase 02</span>
+        <h3>Skill Acquisition</h3>
+        <p>Develop explosive pulling, handstand entries, L-sit</p>
+      </div>
+      <div class="hero__phase-preview hero__phase-preview--bordered" data-num="03">
+        <span class="phase-pill phase-pill--advanced">Phase 03</span>
+        <h3>Strength Integration</h3>
+        <p>Muscle-up, freestanding handstand, front lever tuck</p>
+      </div>
+      <div class="hero__phase-preview" data-num="04">
+        <span class="phase-pill phase-pill--elite">Phase 04</span>
+        <h3>Elite Expression</h3>
+        <p>Planche, back lever, 90° push-up, iron cross progressions</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SECTION 01 — ROADMAP -->
+    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section__header">
+        <span class="section__num">01 / ROADMAP</span>
+        <div class="section__title-block">
+          <h2 id="roadmap-title">Four-Phase Progression System</h2>
+          <p>Each phase builds on the last. Do not skip phases — foundation work is the fastest path to elite skills.</p>
+        </div>
+      </div>
+
+      <div class="phases-grid">
+
+        <div class="phase-block phase-block--p1">
+          <div class="phase-block__num" aria-hidden="true">01</div>
+          <span class="phase-pill phase-pill--foundation">Foundation</span>
+          <h3>Structural Integrity</h3>
+          <p class="phase-block__duration">Weeks 1 – 12</p>
+          <ul class="phase-block__goals">
+            <li>20 clean push-ups</li>
+            <li>10 full dips</li>
+            <li>10 dead-hang pull-ups</li>
+            <li>60s hollow hold</li>
+            <li>30s active bar hang</li>
+            <li>Squat + hinge patterns</li>
+            <li>Wrist & shoulder prep</li>
+          </ul>
+        </div>
+
+        <div class="phase-block phase-block--p2">
+          <div class="phase-block__num" aria-hidden="true">02</div>
+          <span class="phase-pill phase-pill--intermediate">Intermediate</span>
+          <h3>Skill Acquisition</h3>
+          <p class="phase-block__duration">Weeks 13 – 26</p>
+          <ul class="phase-block__goals">
+            <li>Chest-to-bar pull-ups</li>
+            <li>Pike push-up → HSPU</li>
+            <li>Tuck L-sit (10s)</li>
+            <li>Kipping muscle-up prep</li>
+            <li>Straight bar dips</li>
+            <li>Dragon flag negatives</li>
+            <li>Wall handstand 30s</li>
+          </ul>
+        </div>
+
+        <div class="phase-block phase-block--p3">
+          <div class="phase-block__num" aria-hidden="true">03</div>
+          <span class="phase-pill phase-pill--advanced">Advanced</span>
+          <h3>Strength Integration</h3>
+          <p class="phase-block__duration">Weeks 27 – 40</p>
+          <ul class="phase-block__goals">
+            <li>Strict muscle-up × 3</li>
+            <li>Freestanding HS 10s</li>
+            <li>Full L-sit 15s</li>
+            <li>Back lever hold</li>
+            <li>Front lever tuck</li>
+            <li>Ring dips × 10</li>
+            <li>Archer push-ups</li>
+          </ul>
+        </div>
+
+        <div class="phase-block phase-block--p4">
+          <div class="phase-block__num" aria-hidden="true">04</div>
+          <span class="phase-pill phase-pill--elite">Elite</span>
+          <h3>Elite Expression</h3>
+          <p class="phase-block__duration">Weeks 41 – 52+</p>
+          <ul class="phase-block__goals">
+            <li>Planche progressions</li>
+            <li>Full back lever</li>
+            <li>HS push-ups (freestanding)</li>
+            <li>Front lever rows</li>
+            <li>One-arm pull-up prep</li>
+            <li>Ring muscle-ups</li>
+            <li>90° push-up attempt</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metrics-strip__cell">
+          <span class="metrics-strip__val metrics-strip__val--gold">3×/wk</span>
+          <span class="metrics-strip__label">Min Frequency</span>
+        </div>
+        <div class="metrics-strip__cell">
+          <span class="metrics-strip__val metrics-strip__val--gold">48hr</span>
+          <span class="metrics-strip__label">Rest Between</span>
+        </div>
+        <div class="metrics-strip__cell">
+          <span class="metrics-strip__val metrics-strip__val--blue">5–10%</span>
+          <span class="metrics-strip__label">Weekly Volume +</span>
+        </div>
+        <div class="metrics-strip__cell">
+          <span class="metrics-strip__val metrics-strip__val--blue">RIR 2</span>
+          <span class="metrics-strip__label">Target Effort</span>
+        </div>
+        <div class="metrics-strip__cell">
+          <span class="metrics-strip__val metrics-strip__val--green">Deload</span>
+          <span class="metrics-strip__label">Every 4th Week</span>
+        </div>
+        <div class="metrics-strip__cell">
+          <span class="metrics-strip__val metrics-strip__val--green">3–5min</span>
+          <span class="metrics-strip__label">Skill Rest Periods</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 — SKILL TREE -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="section__header">
+        <span class="section__num">02 / SKILLS</span>
+        <div class="section__title-block">
+          <h2 id="skills-title">Complete Skill Tree</h2>
+          <p>Organized by movement pattern. Master each level before advancing. Skill work precedes strength work in every session.</p>
+        </div>
+      </div>
+
+      <div class="skill-tree">
+
+        <div class="skill-category">
+          <div class="skill-category__header">
+            <div class="skill-icon skill-icon--gold">↑</div>
+            <h4>Push Patterns</h4>
+          </div>
+          <div class="skill-level">
+            <span class="skill-level__label">● Level 1 — Foundation</span>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv1"></div><div><div class="skill-item__name">Knee Push-Up</div><div class="skill-item__note">3×12, wrists neutral</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv1"></div><div><div class="skill-item__name">Incline Push-Up</div><div class="skill-item__note">3×12, lower hands progressively</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv1"></div><div><div class="skill-item__name">Standard Push-Up</div><div class="skill-item__note">3×15, chest to floor, elbows 45°</div></div></div>
+          </div>
+          <div class="skill-level">
+            <span class="skill-level__label skill-level__label--blue">● Level 2 — Intermediate</span>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv2"></div><div><div class="skill-item__name">Diamond Push-Up</div><div class="skill-item__note">Tricep focus, 3×10</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv2"></div><div><div class="skill-item__name">Pike Push-Up</div><div class="skill-item__note">Overhead prep, 3×8</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv2"></div><div><div class="skill-item__name">Pseudo Planche Push-Up</div><div class="skill-item__note">Lean forward, 3×6</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv2"></div><div><div class="skill-item__name">Chest Dips</div><div class="skill-item__note">Forward lean, 3×8</div></div></div>
+          </div>
+          <div class="skill-level">
+            <span class="skill-level__label skill-level__label--green">● Level 3 — Advanced</span>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv3"></div><div><div class="skill-item__name">Archer Push-Up</div><div class="skill-item__note">One-arm prep, 3×6/side</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv3"></div><div><div class="skill-item__name">Handstand Push-Up</div><div class="skill-item__note">Wall supported, 3×5</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv3"></div><div><div class="skill-item__name">Ring Push-Up</div><div class="skill-item__note">Unstable, shoulder stabilization</div></div></div>
+          </div>
+          <div class="skill-level">
+            <span class="skill-level__label skill-level__label--red">● Level 4 — Elite</span>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv4"></div><div><div class="skill-item__name">Tuck Planche Push-Up</div><div class="skill-item__note">Tuck hold → press</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv4"></div><div><div class="skill-item__name">Freestanding HSPU</div><div class="skill-item__note">No wall, 5s descent</div></div></div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="skill-category__header">
+            <div class="skill-icon skill-icon--blue">↓</div>
+            <h4>Pull Patterns</h4>
+          </div>
+          <div class="skill-level">
+            <span class="skill-level__label">● Level 1 — Foundation</span>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv1"></div><div><div class="skill-item__name">Dead Hang</div><div class="skill-item__note">30–60s, shoulder packing</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv1"></div><div><div class="skill-item__name">Scapular Pull-Up</div><div class="skill-item__note">Engage lats, no elbow bend</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv1"></div><div><div class="skill-item__name">Negative Pull-Up</div><div class="skill-item__note">5s descent, 3×5</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv1"></div><div><div class="skill-item__name">Australian Row</div><div class="skill-item__note">Bodyweight row, 3×12</div></div></div>
+          </div>
+          <div class="skill-level">
+            <span class="skill-level__label skill-level__label--blue">● Level 2 — Intermediate</span>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv2"></div><div><div class="skill-item__name">Pull-Up</div><div class="skill-item__note">Full ROM, 3×8–10</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv2"></div><div><div class="skill-item__name">Chin-Up</div><div class="skill-item__note">Supinated grip, bicep emphasis</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv2"></div><div><div class="skill-item__name">Chest-to-Bar</div><div class="skill-item__note">Upper back mass builder</div></div></div>
+          </div>
+          <div class="skill-level">
+            <span class="skill-level__label skill-level__label--green">● Level 3 — Advanced</span>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv3"></div><div><div class="skill-item__name">L-Sit Pull-Up</div><div class="skill-item__note">Legs extended, core active</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv3"></div><div><div class="skill-item__name">Muscle-Up (Kipping)</div><div class="skill-item__note">Hip drive, transition drill</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv3"></div><div><div class="skill-item__name">Front Lever Tuck Row</div><div class="skill-item__note">Horizontal pull</div></div></div>
+          </div>
+          <div class="skill-level">
+            <span class="skill-level__label skill-level__label--red">● Level 4 — Elite</span>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv4"></div><div><div class="skill-item__name">Strict Muscle-Up</div><div class="skill-item__note">No kip, 3×3</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv4"></div><div><div class="skill-item__name">Front Lever Row</div><div class="skill-item__note">Full FL position</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv4"></div><div><div class="skill-item__name">One-Arm Pull-Up Negatives</div><div class="skill-item__note">8s descent, assisted</div></div></div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="skill-category__header">
+            <div class="skill-icon skill-icon--green">◎</div>
+            <h4>Core & Balance</h4>
+          </div>
+          <div class="skill-level">
+            <span class="skill-level__label">● Level 1 — Foundation</span>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv1"></div><div><div class="skill-item__name">Dead Bug</div><div class="skill-item__note">Lumbar locked, 3×8/side</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv1"></div><div><div class="skill-item__name">Hollow Body Hold</div><div class="skill-item__note">Build to 60s</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv1"></div><div><div class="skill-item__name">Plank Variations</div><div class="skill-item__note">Front, side, RKC</div></div></div>
+          </div>
+          <div class="skill-level">
+            <span class="skill-level__label skill-level__label--blue">● Level 2 — Intermediate</span>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv2"></div><div><div class="skill-item__name">Tuck L-Sit</div><div class="skill-item__note">Parallel bars, accumulate 30s</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv2"></div><div><div class="skill-item__name">Dragon Flag Negative</div><div class="skill-item__note">5s descent, 3×4</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv2"></div><div><div class="skill-item__name">Wall Handstand</div><div class="skill-item__note">Chest-to-wall, 30s</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv2"></div><div><div class="skill-item__name">Hanging Knee Raise</div><div class="skill-item__note">No swing, 3×12</div></div></div>
+          </div>
+          <div class="skill-level">
+            <span class="skill-level__label skill-level__label--green">● Level 3 — Advanced</span>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv3"></div><div><div class="skill-item__name">Full L-Sit</div><div class="skill-item__note">15s on bars or floor</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv3"></div><div><div class="skill-item__name">Freestanding Handstand</div><div class="skill-item__note">10s balance</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv3"></div><div><div class="skill-item__name">Back Lever Hold</div><div class="skill-item__note">Tuck → straddle</div></div></div>
+          </div>
+          <div class="skill-level">
+            <span class="skill-level__label skill-level__label--red">● Level 4 — Elite</span>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv4"></div><div><div class="skill-item__name">Tuck Planche Hold</div><div class="skill-item__note">10s, compressed tuck</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv4"></div><div><div class="skill-item__name">V-Sit</div><div class="skill-item__note">Legs above 45°, 10s</div></div></div>
+            <div class="skill-item"><div class="skill-dot skill-dot--lv4"></div><div><div class="skill-item__name">Front Lever Tuck</div><div class="skill-item__note">5s hold, parallel body</div></div></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 03 — SCHEDULE -->
+    <section class="section" id="schedule" aria-labelledby="schedule-title">
+      <div class="section__header">
+        <span class="section__num">03 / SCHEDULE</span>
+        <div class="section__title-block">
+          <h2 id="schedule-title">Weekly Training Template</h2>
+          <p>5-day schedule with built-in active recovery. Rotate A/B push-pull splits. Skill work always precedes strength work.</p>
+        </div>
+      </div>
+
+      <div class="week-grid">
+        <div class="day-card day-card--active">
+          <span class="day-card__label">Mon</span>
+          <div class="day-card__focus">Push + Handstand Skill</div>
+          <ul class="day-card__exercises">
+            <li>HS kick-up practice</li>
+            <li>Pike / HSPU progressions</li>
+            <li>Push-up variation</li>
+            <li>Dips 4×6</li>
+            <li>Tricep isolation</li>
+          </ul>
+        </div>
+        <div class="day-card day-card--active">
+          <span class="day-card__label">Tue</span>
+          <div class="day-card__focus">Pull + L-Sit Skill</div>
+          <ul class="day-card__exercises">
+            <li>L-sit / tuck L-sit</li>
+            <li>Pull-up volume work</li>
+            <li>Australian rows</li>
+            <li>Scapular work</li>
+            <li>Dead hangs</li>
+          </ul>
+        </div>
+        <div class="day-card day-card--rest">
+          <span class="day-card__label">Wed</span>
+          <div class="day-card__focus">Active Recovery</div>
+          <ul class="day-card__exercises">
+            <li>Mobility 20–30min</li>
+            <li>Shoulder dislocates</li>
+            <li>Hip flexor stretching</li>
+            <li>Wrist circles</li>
+          </ul>
+        </div>
+        <div class="day-card day-card--active">
+          <span class="day-card__label">Thu</span>
+          <div class="day-card__focus">Legs + Core Density</div>
+          <ul class="day-card__exercises">
+            <li>Pistol squat progression</li>
+            <li>Nordic curl negatives</li>
+            <li>Hollow body series</li>
+            <li>Dragon flag</li>
+            <li>Hanging raises</li>
+          </ul>
+        </div>
+        <div class="day-card day-card--active">
+          <span class="day-card__label">Fri</span>
+          <div class="day-card__focus">Full Body Power</div>
+          <ul class="day-card__exercises">
+            <li>Muscle-up / transition</li>
+            <li>Explosive pull-ups</li>
+            <li>Plyometric push-ups</li>
+            <li>Bar skills practice</li>
+          </ul>
+        </div>
+        <div class="day-card day-card--active">
+          <span class="day-card__label">Sat</span>
+          <div class="day-card__focus">Skill Refinement</div>
+          <ul class="day-card__exercises">
+            <li>30min free skill work</li>
+            <li>Flag / lever attempts</li>
+            <li>Flexibility & flow</li>
+            <li>Low volume, high quality</li>
+          </ul>
+        </div>
+        <div class="day-card day-card--rest">
+          <span class="day-card__label">Sun</span>
+          <div class="day-card__focus">Full Rest</div>
+          <ul class="day-card__exercises">
+            <li>No training</li>
+            <li>Meal prep</li>
+            <li>Plan next week</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="divider"><span>Phase 1 Exercise Reference</span></div>
+
+      <div class="table-wrapper">
+        <table class="exercise-table">
+          <thead>
+            <tr>
+              <th>Exercise</th>
+              <th>Volume</th>
+              <th>Level</th>
+              <th>Key Cue</th>
+              <th>Progression</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="exercise-table__name">Scapular Pull-Up</div><div class="exercise-table__cue">Dead hang → depress shoulders, no elbow bend</div></td>
+              <td><span class="exercise-table__vol">3 × 8</span></td>
+              <td><span class="badge badge--foundation">Foundation</span></td>
+              <td>Lat activation, not arms</td>
+              <td>Progress to negative pull-up</td>
+            </tr>
+            <tr>
+              <td><div class="exercise-table__name">Negative Pull-Up</div><div class="exercise-table__cue">Jump to top, 5–8s controlled descent</div></td>
+              <td><span class="exercise-table__vol">4 × 5</span></td>
+              <td><span class="badge badge--foundation">Foundation</span></td>
+              <td>Control every inch of descent</td>
+              <td>Increase time to 10s</td>
+            </tr>
+            <tr>
+              <td><div class="exercise-table__name">Pike Push-Up</div><div class="exercise-table__cue">Hips high, head through hands at bottom</div></td>
+              <td><span class="exercise-table__vol">3 × 8</span></td>
+              <td><span class="badge badge--foundation">Foundation</span></td>
+              <td>Vertical forearm at bottom</td>
+              <td>Elevate feet progressively</td>
+            </tr>
+            <tr>
+              <td><div class="exercise-table__name">Hollow Body Hold</div><div class="exercise-table__cue">Lower back pressed into floor, ribs down</div></td>
+              <td><span class="exercise-table__vol">3 × 30s</span></td>
+              <td><span class="badge badge--foundation">Foundation</span></td>
+              <td>No lower back arch</td>
+              <td>Arms overhead, then add rock</td>
+            </tr>
+            <tr>
+              <td><div class="exercise-table__name">Chest-to-Bar Pull-Up</div><div class="exercise-table__cue">Elbows drive to hips, sternum to bar</div></td>
+              <td><span class="exercise-table__vol">4 × 6</span></td>
+              <td><span class="badge badge--inter">Intermediate</span></td>
+              <td>Think "elbows to hips"</td>
+              <td>Add L-sit position</td>
+            </tr>
+            <tr>
+              <td><div class="exercise-table__name">Wall Handstand Hold</div><div class="exercise-table__cue">Chest-to-wall, hollow body shape</div></td>
+              <td><span class="exercise-table__vol">5 × 20s</span></td>
+              <td><span class="badge badge--inter">Intermediate</span></td>
+              <td>Push floor away, shrug</td>
+              <td>Reduce wall contact gradually</td>
+            </tr>
+            <tr>
+              <td><div class="exercise-table__name">Tuck Planche Lean</div><div class="exercise-table__cue">Wrists rotated out, lean forward beyond hands</div></td>
+              <td><span class="exercise-table__vol">5 × 10s</span></td>
+              <td><span class="badge badge--advanced">Advanced</span></td>
+              <td>Protract scapula fully</td>
+              <td>Lift one foot, then both</td>
+            </tr>
+            <tr>
+              <td><div class="exercise-table__name">Strict Muscle-Up Transition</div><div class="exercise-table__cue">False grip, pull to hip, lean and push</div></td>
+              <td><span class="exercise-table__vol">3 × 3</span></td>
+              <td><span class="badge badge--advanced">Advanced</span></td>
+              <td>False grip from the start</td>
+              <td>Remove assistance band each week</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 04 — NUTRITION -->
+    <section class="section" id="nutrition" aria-labelledby="nutrition-title">
+      <div class="section__header">
+        <span class="section__num">04 / NUTRITION</span>
+        <div class="section__title-block">
+          <h2 id="nutrition-title">Fuel for Calisthenics</h2>
+          <p>Lean body mass is your advantage. Fuel performance and recovery without unnecessary weight gain.</p>
+        </div>
+      </div>
+
+      <div class="nutrition-grid">
+        <div class="nutrition-panel">
+          <h4>Macronutrient Targets</h4>
+          <div class="macro-row">
+            <div class="macro-row__labels"><span>Protein</span><span>2.0–2.4g / kg bodyweight</span></div>
+            <div class="macro-row__track"><div class="macro-row__fill macro-row__fill--gold" style="width:80%"></div></div>
+          </div>
+          <div class="macro-row">
+            <div class="macro-row__labels"><span>Carbohydrates</span><span>3–5g / kg (training days)</span></div>
+            <div class="macro-row__track"><div class="macro-row__fill macro-row__fill--blue" style="width:65%"></div></div>
+          </div>
+          <div class="macro-row">
+            <div class="macro-row__labels"><span>Fats</span><span>0.8–1.0g / kg bodyweight</span></div>
+            <div class="macro-row__track"><div class="macro-row__fill macro-row__fill--green" style="width:35%"></div></div>
+          </div>
+          <div class="macro-row">
+            <div class="macro-row__labels"><span>Hydration</span><span>35–40ml / kg bodyweight</span></div>
+            <div class="macro-row__track"><div class="macro-row__fill macro-row__fill--blue" style="width:90%"></div></div>
+          </div>
+          <p class="nutrition-panel__note">Body composition: aim to stay within 10–12% body fat range for optimal strength-to-weight ratio in advanced calisthenics.</p>
+        </div>
+
+        <div class="nutrition-panel">
+          <h4>Meal Timing Protocol</h4>
+          <ul class="meal-list">
+            <li class="meal-list__item"><span class="meal-list__time">06:30</span><span class="meal-list__desc">Pre-training: 30–40g fast carbs + 20g protein. Oats + whey or banana + eggs.</span></li>
+            <li class="meal-list__item"><span class="meal-list__time">08:00</span><span class="meal-list__desc">Training window. Sip water only. No heavy digestion mid-session.</span></li>
+            <li class="meal-list__item"><span class="meal-list__time">09:30</span><span class="meal-list__desc">Post-training: 40–50g protein + 60g carbs. Rice + chicken, or shake + banana.</span></li>
+            <li class="meal-list__item"><span class="meal-list__time">13:00</span><span class="meal-list__desc">Lunch: complex carbs + lean protein + greens. Largest meal of the day.</span></li>
+            <li class="meal-list__item"><span class="meal-list__time">16:30</span><span class="meal-list__desc">Snack: Greek yogurt, nuts, or cottage cheese. Keep fats moderate.</span></li>
+            <li class="meal-list__item"><span class="meal-list__time">20:00</span><span class="meal-list__desc">Dinner: high protein, lower carb. Meat or fish + vegetables + light starch.</span></li>
+            <li class="meal-list__item"><span class="meal-list__time">22:00</span><span class="meal-list__desc">Optional: slow-digesting protein (casein or cottage cheese) before sleep.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05 — RECOVERY -->
+    <section class="section" id="recovery" aria-labelledby="recovery-title">
+      <div class="section__header">
+        <span class="section__num">05 / RECOVERY</span>
+        <div class="section__title-block">
+          <h2 id="recovery-title">Recovery & Injury Prevention</h2>
+          <p>Calisthenics places high demand on connective tissue — tendons adapt slower than muscle. Respect recovery or pay later.</p>
+        </div>
+      </div>
+
+      <div class="recovery-grid">
+        <div class="recovery-card"><h5>Sleep Protocol</h5><p>Target 7–9 hours. Deep sleep is when growth hormone peaks and muscle protein synthesis is highest. Maintain consistent sleep-wake cycles. Darken room, keep cool (18–20°C).</p></div>
+        <div class="recovery-card"><h5>Wrist Prehab</h5><p>Non-negotiable for calisthenics. Do 5 min wrist circles, prayer stretch, and wrist push-ups before every session. Tendons take 6–12 months to adapt to push-up volume.</p></div>
+        <div class="recovery-card"><h5>Shoulder Mobility</h5><p>Daily: 2×10 shoulder dislocates with a band. Maintain thoracic extension. Pec minor stretching prevents impingement. Do not press through sharp joint pain — ever.</p></div>
+        <div class="recovery-card"><h5>Elbow Tendon Care</h5><p>Lateral and medial epicondylitis are common. Do reverse wrist curls and pronation/supination exercises 3×/week. Load tendons eccentrically — not ballistically.</p></div>
+        <div class="recovery-card"><h5>Deload Protocol</h5><p>Every 4th week: reduce volume by 40–50%, maintain intensity. Do NOT skip deloads. Supercompensation happens during recovery, not during training stress.</p></div>
+        <div class="recovery-card"><h5>Stress & CNS Load</h5><p>High CNS stress needs 48–72h recovery. Track HRV or monitor resting heart rate. When fatigued, switch to volume pump work instead of max skill attempts.</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__left">
+      <p class="footer__brand">Cali-Systems <span>// V.05</span></p>
+      <p class="footer__quote">"The bar does not lie. You either control your bodyweight or you don't. There are no shortcuts — only compound interest on consistent effort."</p>
+    </div>
+    <div class="footer__right">
+      <span class="footer__version">Build 05 — Full Roadmap Edition</span>
+      <p class="footer__mandate">EARN EVERY REP.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="scripts/nav.js"></script>
+  <script src="scripts/main.js"></script>
+
+</body>
+</html>
