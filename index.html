@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHANTOM | CALISTHENICS OPS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-purple: #7000ff;
+            --deep-obsidian: #05070a;
+            --glass-surface: rgba(10, 15, 25, 0.7);
+            --border-glow: rgba(0, 242, 255, 0.2);
+            --text-main: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background: var(--deep-obsidian);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            overflow: hidden; /* Controlled by inner scroll */
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Background Effects */
+        .bg-glow {
+            position: fixed;
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(circle, var(--neon-purple) 0%, transparent 70%);
+            top: -10%;
+            right: -5%;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            width: 280px;
+            background: rgba(0, 0, 0, 0.8);
+            border-right: 1px solid var(--border-glow);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 20px;
+            backdrop-filter: blur(20px);
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            color: var(--neon-blue);
+            margin-bottom: 50px;
+            text-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        nav button {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #64748b;
+            text-align: left;
+            padding: 15px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 4px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        nav button:hover {
+            color: var(--neon-blue);
+            background: rgba(0, 242, 255, 0.05);
+        }
+
+        nav button.active {
+            color: #fff;
+            background: linear-gradient(90deg, rgba(0, 242, 255, 0.1), transparent);
+            border-left: 3px solid var(--neon-blue);
+        }
+
+        /* Main Content Wrapper */
+        main {
+            flex-grow: 1;
+            overflow-y: auto;
+            position: relative;
+            padding: 60px;
+            background: radial-gradient(circle at top left, #0a0f1a, #05070a);
+        }
+
+        .content-section {
+            display: none;
+            max-width: 900px;
+            animation: slideIn 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .content-section.active { display: block; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Elements Styling */
+        h1 { font-family: 'Orbitron', sans-serif; font-size: 3rem; margin-bottom: 20px; text-transform: uppercase; }
+        .accent-text { color: var(--neon-blue); }
+        
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #94a3b8;
+            background: var(--glass-surface);
+            padding: 30px;
+            border-radius: 2px;
+            border-left: 2px solid var(--neon-purple);
+            margin-bottom: 40px;
+        }
+
+        .module-card {
+            background: var(--glass-surface);
+            border: 1px solid var(--border-glow);
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), transparent);
+        }
+
+        h2 { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; margin-bottom: 25px; color: var(--neon-blue); }
+        h3 { font-size: 1.2rem; color: #fff; margin: 30px 0 15px; border-bottom: 1px solid #1e293b; padding-bottom: 10px; }
+
+        .exercise-block {
+            margin-bottom: 40px;
+            padding-left: 20px;
+            border-left: 1px solid #1e293b;
+        }
+
+        .exercise-title { font-weight: 700; color: var(--neon-blue); display: block; margin-bottom: 10px; text-transform: uppercase; font-size: 0.9rem; }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .stat-box {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stat-box b { color: var(--neon-purple); text-transform: uppercase; font-size: 0.75rem; display: block; margin-bottom: 5px; }
+
+        /* Schedule Table */
+        .schedule-row {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 20px;
+            padding: 20px;
+            border-bottom: 1px solid #1e293b;
+            transition: background 0.2s;
+        }
+
+        .schedule-row:hover { background: rgba(0, 242, 255, 0.02); }
+
+        .day-tag { font-family: 'Orbitron', sans-serif; color: var(--neon-blue); font-weight: 700; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--deep-obsidian); }
+        ::-webkit-scrollbar-thumb { background: var(--neon-blue); }
+
+    </style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<aside>
+    <div class="logo">PHANTOM</div>
+    <nav>
+        <button onclick="nav('mission')" class="active" id="btn-mission">01 Mission</button>
+        <button onclick="nav('upper')" id="btn-upper">02 Upper Chassis</button>
+        <button onclick="nav('core')" id="btn-core">03 Core / Legs</button>
+        <button onclick="nav('skill')" id="btn-skill">04 Skill / Mobility</button>
+        <button onclick="nav('intel')" id="btn-intel">05 Training Intel</button>
+    </nav>
+</aside>
+
+<main id="scroll-container">
+
+    <section id="mission" class="content-section active">
+        <h1>Operation <span class="accent-text">Precision</span></h1>
+        <div class="intro-text">
+            I truly understand your frustration, and I’m sorry that I haven’t fully addressed all your needs yet. It sounds like you're looking for a much more complete and precise plan that takes into account everything you need — from strength development, injury prevention, progressions, to specific goals you’re aiming for in your calisthenics journey. Let me ensure we don’t miss anything this time and create a fully comprehensive, detailed plan. Here we go, breaking it down fully, step by step:
+        </div>
+        <h2>1. Full Body Strength Training Plan for Calisthenics</h2>
+    </section>
+
+    <section id="upper" class="content-section">
+        <h2>Upper Body Strength (Shoulders, Chest, Triceps, Biceps)</h2>
+        <p class="intro-text" style="font-size: 0.9rem;">You need solid upper body strength for push-ups, handstands, frog poses, and other movements. This section covers both progressions and advanced exercises for shoulder, chest, tricep, and bicep development.</p>
+
+        <div class="module-card">
+            <h3>Push-Up Progressions</h3>
+            <p style="color: #64748b; margin-bottom: 20px;">We’ll start from the easiest variation to the more advanced forms to build up your pushing strength, necessary for handstands and frog poses.</p>
+            
+            <div class="exercise-block">
+                <span class="exercise-title">1. Knee Push-Ups (For beginners)</span>
+                <div class="stat-grid">
+                    <div class="stat-box"><b>Why:</b> A foundational exercise to build your upper body pushing strength.</div>
+                    <div class="stat-box"><b>Form:</b> Keep your back straight and lower your chest as close to the floor as possible.</div>
+                    <div class="stat-box"><b>Sets/Reps:</b> 3 sets of 8-12 reps. Focus on slow eccentric movement.</div>
+                </div>
+            </div>
+
+            <div class="exercise-block">
+                <span class="exercise-title">2. Incline Push-Ups</span>
+                <div class="stat-grid">
+                    <div class="stat-box"><b>Why:</b> Increased intensity while still using a less challenging angle.</div>
+                    <div class="stat-box"><b>Form:</b> Hands on a raised surface (bench, table).</div>
+                    <div class="stat-box"><b>Sets/Reps:</b> 3 sets of 10-12 reps.</div>
+                </div>
+            </div>
+
+            <div class="exercise-block">
+                <span class="exercise-title">3. Standard Push-Ups</span>
+                <div class="stat-grid">
+                    <div class="stat-box"><b>Why:</b> Key calisthenics exercise for overall upper body strength.</div>
+                    <div class="stat-box"><b>Form:</b> Straight line head to heels. Elbows at 45-degree angles.</div>
+                    <div class="stat-box"><b>Sets/Reps:</b> 3 sets of 8-10 reps. Work towards 15-20.</div>
+                </div>
+            </div>
+
+            <div class="exercise-block">
+                <span class="exercise-title">4. Elevated Push-Ups (Feet Raised)</span>
+                <div class="stat-grid">
+                    <div class="stat-box"><b>Why:</b> Adds difficulty, targeting your upper chest and shoulders.</div>
+                    <div class="stat-box"><b>Form:</b> Feet elevated. Don’t let your lower back sag.</div>
+                    <div class="stat-box"><b>Sets/Reps:</b> 3 sets of 5-8 reps.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="module-card">
+            <h3>Vertical Power</h3>
+            <div class="exercise-block">
+                <span class="exercise-title">Pike Push-Ups (Shoulder Strength for Handstands)</span>
+                <p>Pike push-ups simulate the handstand position and are essential for shoulder strength.</p>
+                <div class="stat-grid">
+                    <div class="stat-box"><b>Why:</b> To build shoulder strength needed for handstands and frog poses.</div>
+                    <div class="stat-box"><b>Form:</b> Hips high, arms straight, lower head toward the ground.</div>
+                    <div class="stat-box"><b>Sets/Reps:</b> 3 sets of 5-8 reps.</div>
+                </div>
+            </div>
+            <div class="exercise-block">
+                <span class="exercise-title">Dips (Triceps, Chest, and Shoulder Strength)</span>
+                <p>Dips are a great exercise for pushing movements and for building tricep and chest strength, critical for the frog pose.</p>
+                <div class="stat-grid">
+                    <div class="stat-box"><b>Why:</b> Essential for upper body pushing strength.</div>
+                    <div class="stat-box"><b>Form:</b> Keep elbows close to your body. Full range of motion.</div>
+                    <div class="stat-box"><b>Sets/Reps:</b> 3 sets of 6-8 reps.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="module-card">
+            <h3>Pulling Mechanics</h3>
+            <div class="exercise-block">
+                <span class="exercise-title">Chin-Ups (Pull-up bar required)</span>
+                <div class="stat-box"><b>Why:</b> Strengthens your biceps and upper back, critical for balance. <b>Sets/Reps:</b> 3 sets of 4-6 reps.</div>
+            </div>
+            <div class="exercise-block">
+                <span class="exercise-title">Rows (Bodyweight or TRX)</span>
+                <div class="stat-box"><b>Why:</b> This works your lats and biceps. <b>Sets/Reps:</b> 3 sets of 8-10 reps.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="core" class="content-section">
+        <h2>Core Strength & Stability</h2>
+        <p class="intro-text" style="font-size: 0.9rem;">Core strength is absolutely essential for handstands, frog pose, and overall body control.</p>
+        
+        <div class="module-card">
+            <div class="exercise-block"><b>Planks</b> - Why: Core stability for handstands. Form: Straight line, engage core/glutes. Sets: 3 sets of 20-30s.</div>
+            <div class="exercise-block"><b>Side Planks</b> - Why: Obliques for lateral stability. Form: Straight line from head to heels. Sets: 3 sets of 20-30s/side.</div>
+            <div class="exercise-block"><b>Leg Raises (Lower Abs)</b> - Why: Lower abs, crucial for frog pose. Form: Lie flat, legs straight. Sets: 3 sets of 10-12 reps.</div>
+            <div class="exercise-block"><b>Hollow Body Hold</b> - Why: Builds deep core strength for static holds. Form: Lower back pressed to ground. Sets: 3 sets of 20-30s.</div>
+        </div>
+
+        <h2>Lower Body Strength</h2>
+        <div class="module-card">
+            <div class="exercise-block"><b>Bodyweight Squats</b> - Why: Fundamental leg/glute strength. Form: Knees behind toes, squat deeply. Sets: 3 sets of 12-15 reps.</div>
+            <div class="exercise-block"><b>Lunges</b> - Why: Balance and quad/glute target. Form: Knees in line with toes. Sets: 3 sets of 10-12 reps/leg.</div>
+            <div class="exercise-block"><b>Glute Bridges</b> - Why: Strengthens the posterior chain. Form: Lift hips, squeeze glutes. Sets: 3 sets of 15-20 reps.</div>
+        </div>
+    </section>
+
+    <section id="skill" class="content-section">
+        <h2>Wrist Conditioning & Skills</h2>
+        <div class="module-card">
+            <h3>Wrist Fortification</h3>
+            <p>Since you have small wrists, we need to gradually strengthen them to prevent injuries.</p>
+            <div class="exercise-block"><b>Wrist Mobility</b> - Why: Prevents strain. Form: Circles, flexor, and extensor stretches. Duration: 2-3 mins.</div>
+            <div class="exercise-block"><b>Wrist Push-Ups</b> - Why: Strengthens forearm muscles. Form: Kneeling push-ups on wrists. Sets: 2 sets of 5-10 reps.</div>
+        </div>
+
+        <div class="module-card">
+            <h3>Handstand & Frog Progressions</h3>
+            <div class="exercise-block"><b>Wall Walks</b> - Why: Build strength/confidence. Form: Walk feet up wall. Sets: 3 sets of 10-15s.</div>
+            <div class="exercise-block"><b>Wall Handstand Holds</b> - Why: Shoulder stability. Form: Body close to wall. Sets: 3 sets of 10-20s.</div>
+            <div class="exercise-block"><b>Freestanding Practice</b> - Why: Transition from wall. Form: Focus on balance/kick up. Sets: 2-3 attempts.</div>
+            <div class="exercise-block"><b>Frog Pose Progression</b> - Why: Key static hold for balance. Form: Knees on triceps, shift weight. Sets: 3 sets of 5-10s.</div>
+        </div>
+    </section>
+
+    <section id="intel" class="content-section">
+        <h2>Weekly Training Routine</h2>
+        <div class="module-card">
+            <div class="schedule-row"><div class="day-tag">Day 1</div><div>Upper Body Strength (Push-Ups, Dips, Pike Push-Ups) + Core (Planks, Hollow Holds)</div></div>
+            <div class="schedule-row"><div class="day-tag">Day 2</div><div>Lower Body (Squats, Lunges, Glute Bridges) + Wrist Conditioning</div></div>
+            <div class="schedule-row"><div class="day-tag">Day 3</div><div>Active Recovery (Mobility, Light Walking, Stretching)</div></div>
+            <div class="schedule-row"><div class="day-tag">Day 4</div><div>Full Body Strength (Push-Ups, Squats, Lunges, Core) + Handstand/Frog Pose Practice</div></div>
+            <div class="schedule-row"><div class="day-tag">Day 5</div><div>Upper Body + Core Strength + Handstand Progression</div></div>
+            <div class="schedule-row"><div class="day-tag">Day 6</div><div>Active Recovery (Stretching, Yoga, Mobility)</div></div>
+            <div class="schedule-row"><div class="day-tag">Day 7</div><div>Rest or Light Activity (Walking, Mobility)</div></div>
+        </div>
+
+        <h2>Diet & Recovery</h2>
+        <div class="module-card">
+            <div class="stat-grid">
+                <div class="stat-box"><b>Protein</b> 1.6-2g per kg body weight.</div>
+                <div class="stat-box"><b>Calories</b> Slight deficit for fat loss, but maintain energy.</div>
+                <div class="stat-box"><b>Sleep</b> 7-9 hours for neural and muscle recovery.</div>
+            </div>
+        </div>
+
+        <div class="intro-text" style="margin-top: 50px; border-left-color: var(--neon-blue);">
+            <b>Final Note: Progression & Consistency</b><br>
+            This plan should now cover all your needs for strength development, progression, and injury prevention. It’s crucial to stay consistent and listen to your body. If anything still feels unclear or missing, feel free to reach out!
+        </div>
+    </section>
+
+</main>
+
+<script>
+    function nav(id) {
+        // Switch section
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        
+        // Switch button
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById('btn-' + id).classList.add('active');
+
+        // Reset scroll
+        document.getElementById('scroll-container').scrollTop = 0;
+    }
+</script>
+
+</body>
+</html>
